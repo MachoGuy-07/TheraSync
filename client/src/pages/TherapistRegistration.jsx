@@ -11,6 +11,7 @@ const TherapistRegistration = () => {
     therapyType: '',
     experienceYears: '',
     clinicLocation: '',
+    medicalRegistrationNumber: '',
     certifications: ''
   });
   const [errors, setErrors] = useState({});
@@ -34,6 +35,7 @@ const TherapistRegistration = () => {
     if (!formData.therapyType.trim()) newErrors.therapyType = 'Type of therapy is required';
     if (!formData.experienceYears || isNaN(formData.experienceYears) || formData.experienceYears < 0) newErrors.experienceYears = 'Valid years of experience is required';
     if (!formData.clinicLocation.trim()) newErrors.clinicLocation = 'Clinic location is required';
+    if (!formData.medicalRegistrationNumber.trim()) newErrors.medicalRegistrationNumber = 'Medical registration number is required';
     if (!formData.certifications.trim()) newErrors.certifications = 'Certifications are required';
     
     setErrors(newErrors);
@@ -66,6 +68,9 @@ const TherapistRegistration = () => {
       if (!response.ok) {
         throw new Error(data.message || 'Registration failed');
       }
+
+      // Store the therapist ID so we can retrieve and update their profile later
+      localStorage.setItem('therapistId', data._id);
 
       navigate('/therapist/dashboard');
     } catch (error) {
@@ -184,6 +189,20 @@ const TherapistRegistration = () => {
           </div>
 
           <div className="form-group">
+            <label htmlFor="medicalRegistrationNumber">National/Regional Medical Registration Number</label>
+            <input
+              type="text"
+              id="medicalRegistrationNumber"
+              name="medicalRegistrationNumber"
+              value={formData.medicalRegistrationNumber}
+              onChange={handleChange}
+              className={errors.medicalRegistrationNumber ? 'error-input' : ''}
+              placeholder="e.g., REG-987654321"
+            />
+            {errors.medicalRegistrationNumber && <span className="error-text">{errors.medicalRegistrationNumber}</span>}
+          </div>
+
+          <div className="form-group">
             <label htmlFor="certifications">Certifications (comma separated)</label>
             <textarea
               id="certifications"
@@ -196,6 +215,7 @@ const TherapistRegistration = () => {
             ></textarea>
             {errors.certifications && <span className="error-text">{errors.certifications}</span>}
           </div>
+
 
           <button type="submit" className="btn btn-primary submit-btn" disabled={isSubmitting}>
             {isSubmitting ? 'Registering...' : 'Complete Registration'}

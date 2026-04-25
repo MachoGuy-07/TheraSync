@@ -1,0 +1,202 @@
+/* Light Glassmorphism Override for White Background */
+
+.light-glass-theme {
+  background: #f8fafc; /* light grey/white */
+  color: #1e293b;
+  min-height: 100vh;
+  position: relative;
+}
+
+.light-glass-theme::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Override text colors and panel backgrounds for light mode */
+.light-glass-theme .glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-glass-theme .glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .search-bar input {
+  color: #1e293b;
+}
+
+.light-glass-theme .search-bar input::placeholder {
+  color: #94a3b8;
+}
+
+.light-glass-theme .filter-btn {
+  color: #1e293b;
+}
+
+.light-glass-theme .filter-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.light-glass-theme .glass-dropdown {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .filter-group label {
+  color: #475569;
+}
+
+.light-glass-theme .glass-input {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .glass-input:focus {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: #60a5fa;
+  color: #1e293b;
+}
+
+.light-glass-theme .profile-btn-glass {
+  color: #1e293b;
+}
+
+.light-glass-theme .profile-btn-glass:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.light-glass-theme .glass-drawer {
+  background: rgba(255, 255, 255, 0.95);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-glass-theme .drawer-title {
+  color: #1e293b;
+}
+
+.light-glass-theme .drawer-link-btn {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .drawer-link-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.light-glass-theme .badge-zero {
+  background: rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .hero-title {
+  color: #1e293b;
+  text-shadow: none;
+}
+
+.light-glass-theme .hero-subtitle {
+  color: #64748b;
+}
+
+.light-glass-theme .therapist-name {
+  color: #1e293b;
+}
+
+.light-glass-theme .therapist-spec {
+  color: #64748b;
+}
+
+.light-glass-theme .card-footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-glass-theme .glass-back-btn {
+  color: #475569;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-glass-theme .glass-back-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #1e293b;
+}
+
+.light-glass-theme .detail-name {
+  color: #1e293b;
+}
+
+.light-glass-theme .section-title {
+  color: #1e293b;
+}
+
+.light-glass-theme .meta-item {
+  color: #475569;
+}
+
+.light-glass-theme .date-chip {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .date-chip:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.light-glass-theme .date-chip.selected {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: #60a5fa;
+  color: #1e293b;
+}
+
+.light-glass-theme .time-slot-btn {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  color: #1e293b;
+}
+
+.light-glass-theme .time-slot-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.light-glass-theme .time-slot-btn.selected {
+  background: rgba(96, 165, 250, 0.15);
+  border-color: #60a5fa;
+  color: #1e293b;
+}
+
+.light-glass-theme .time-slot-btn:disabled {
+  background: rgba(0, 0, 0, 0.04);
+  color: #94a3b8;
+}
+
+.light-glass-theme .booking-action-area {
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.light-glass-theme .glass-panel-success {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #065f46;
+}
+
+.light-glass-theme .btn-glass-primary {
+  color: #fff;
+}
+
+/* Icon overrides for light theme */
+.light-glass-theme .icon-btn svg,
+.light-glass-theme .close-drawer-btn svg {
+  color: #1e293b;
+}

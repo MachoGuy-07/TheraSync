@@ -7,7 +7,14 @@ const therapistSchema = new mongoose.Schema({
   therapyType: { type: String, required: true },
   experienceYears: { type: Number, required: true },
   clinicLocation: { type: String, required: true },
-  certifications: { type: String, required: true }
+  medicalRegistrationNumber: { type: String, required: true },
+  certifications: { type: String, required: true },
+  workingDays: [{ type: String }],
+  workingHours: {
+    start: { type: String },
+    end: { type: String }
+  },
+  sessionPrice: { type: Number }
 }, {
   timestamps: true
 });
